@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥕 水豚噜噜早餐屋 🥕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'PingFang SC', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #E1F5FE, #B3E5FC);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 150, 136, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 水豚装饰元素 */
+        .capybara-decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.15;
+        }
+        
+        .capybara-1 {
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%236D4C41"/><circle cx="35" cy="40" r="8" fill="white"/><circle cx="65" cy="40" r="8" fill="white"/><circle cx="35" cy="40" r="4" fill="black"/><circle cx="65" cy="40" r="4" fill="black"/><path d="M 40,65 Q 50,75 60,65" stroke="%236D4C41" stroke-width="4" fill="none"/></svg>') no-repeat;
+            background-size: contain;
+        }
+        
+        .capybara-2 {
+            bottom: 100px;
+            left: 20px;
+            width: 70px;
+            height: 70px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23A1887F"/><circle cx="40" cy="40" r="6" fill="%236D4C41"/><circle cx="60" cy="40" r="6" fill="%236D4C41"/><circle cx="40" cy="40" r="3" fill="white"/><circle cx="60" cy="40" r="3" fill="white"/><path d="M 45,70 Q 50,60 55,70" stroke="%236D4C41" stroke-width="3" fill="none"/></svg>') no-repeat;
+            background-size: contain;
+        }
+        
+        .header {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: #5D4037;
+            font-size: 28px;
+            margin: 10px 0 5px 0;
+            text-shadow: 2px 2px 0px #D7CCC8;
+        }
+        
+        .header p {
+            color: #8D6E63;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .user-info {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .user-info input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #BCAAA4;
+            border-radius: 15px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .user-info input:focus {
+            outline: none;
+            border-color: #5D4037;
+            box-shadow: 0 0 5px rgba(93, 64, 55, 0.3);
+        }
+        
+        .menu-section {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            color: #5D4037;
+            font-size: 20px;
+            padding: 10px 0;
+            border-bottom: 2px solid #D7CCC8;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: "🥕";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #D7CCC8;
+        }
+        
+        .item-info h3 {
+            font-size: 18px;
+            color: #3E2723;
+            margin-bottom: 5px;
+        }
+        
+        .item-info p {
+            font-size: 14px;
+            color: #8D6E63;
+            margin: 0;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: #5D4037;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+        
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #8D6E63;
+            background: white;
+            color: #5D4037;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .qty-btn:hover {
+            background: #D7CCC8;
+        }
+        
+        .qty-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            color: #3E2723;
+        }
+        
+        .order-summary {
+            background: #EFEBE9;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .order-summary h3 {
+            color: #5D4037;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .order-summary h3::before {
+            content: "📝";
+            margin-right: 10px;
+        }
+        
+        #order-items {
+            min-height: 50px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        
+        .summary-item-name {
+            color: #3E2723;
+        }
+        
+        .summary-item-price {
+            color: #5D4037;
+            font-weight: bold;
+        }
+        
+        .total {
+            font-weight: bold;
+            font-size: 22px;
+            color: #3E2723;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #BCAAA4;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .payment-section {
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .payment-section h3 {
+            color: #5D4037;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-section h3::before {
+            content: "💳";
+            margin-right: 10px;
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #D7CCC8;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option.active {
+            border-color: #5D4037;
+            background-color: #EFEBE9;
+        }
+        
+        .payment-option img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-option p {
+            margin: 0;
+            font-size: 16px;
+            color: #3E2723;
+        }
+        
+        .qr-code-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .qr-code-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 15px;
+            border: 2px dashed #A1887F;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #EFEBE9;
+            cursor: pointer;
+        }
+        
+        .qr-code-placeholder span {
+            color: #5D4037;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .upload-btn {
+            display: block;
+            margin: 10px auto 0;
+            padding: 10px 25px;
+            background-color: #8D6E63;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #6D4C41;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, #8D6E63, #5D4037);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.2);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(93, 64, 55, 0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            color: #8D6E63;
+            font-size: 14px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .success {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .error {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .item-info h3 {
+                font-size: 16px;
+            }
+            
+            .item-price {
+                font-size: 16px;
+            }
+            
+            .qty-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="capybara-decoration capybara-1"></div>
+        <div class="capybara-decoration capybara-2"></div>
+        
+        <div class="header">
+            <h1>🥕 水豚噜噜早餐屋 🥕</h1>
+            <p>每日预定 | 自动统计 | 钗大人专属</p>
+        </div>
+        
+        <div class="user-info">
+            <input type="text" id="userName" placeholder="请输入您的姓名" required>
+            <input type="text" id="userPhone" placeholder="请输入手机号（选填）">
+        </div>
+        
+        <!-- 包子类 -->
+        <div class="menu-section">
+            <div class="section-title">包子类</div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>鲜肉包</h3>
+                    <p>新鲜猪肉馅，皮薄馅多</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.0</div>
+                    <button class="qty-btn" onclick="changeQty('item1', -1)">-</button>
+                    <span class="qty-display" id="qty-item1">0</span>
+                    <button class="qty-btn" onclick="changeQty('item1', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>梅干菜包</h3>
+                    <p>传统梅干菜馅，咸香可口</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.0</div>
+                    <button class="qty-btn" onclick="changeQty('item2', -1)">-</button>
+                    <span class="qty-display" id="qty-item2">0</span>
+                    <button class="qty-btn" onclick="changeQty('item2', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>笋干包</h3>
+                    <p>嫩笋干馅，清爽不腻</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥1.5</div>
+                    <button class="qty-btn" onclick="changeQty('item3', -1)">-</button>
+                    <span class="qty-display" id="qty-item3">0</span>
+                    <button class="qty-btn" onclick="changeQty('item3', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>香菇青菜包</h3>
+                    <p>香菇青菜馅，健康美味</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥1.5</div>
+                    <button class="qty-btn" onclick="changeQty('item4', -1)">-</button>
+                    <span class="qty-display" id="qty-item4">0</span>
+                    <button class="qty-btn" onclick="changeQty('item4', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>香辣酸菜包</h3>
+                    <p>微辣酸菜馅，开胃爽口</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥1.5</div>
+                    <button class="qty-btn" onclick="changeQty('item5', -1)">-</button>
+                    <span class="qty-display" id="qty-item5">0</span>
+                    <button class="qty-btn" onclick="changeQty('item5', 1)">+</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 点心类 -->
+        <div class="menu-section">
+            <div class="section-title">点心类</div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>肉丁烧麦</h3>
+                    <p>香嫩肉丁烧麦，皮薄馅多</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥1.5</div>
+                    <button class="qty-btn" onclick="changeQty('item6', -1)">-</button>
+                    <span class="qty-display" id="qty-item6">0</span>
+                    <button class="qty-btn" onclick="changeQty('item6', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>发糕</h3>
+                    <p>传统米发糕，松软香甜</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥3.0</div>
+                    <button class="qty-btn" onclick="changeQty('item7', -1)">-</button>
+                    <span class="qty-display" id="qty-item7">0</span>
+                    <button class="qty-btn" onclick="changeQty('item7', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>大寿司</h3>
+                    <p>日式大寿司，分量足</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥3.0</div>
+                    <button class="qty-btn" onclick="changeQty('item8', -1)">-</button>
+                    <span class="qty-display" id="qty-item8">0</span>
+                    <button class="qty-btn" onclick="changeQty('item8', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>小寿司</h3>
+                    <p>日式小寿司，精致美味</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.0</div>
+                    <button class="qty-btn" onclick="changeQty('item9', -1)">-</button>
+                    <span class="qty-display" id="qty-item9">0</span>
+                    <button class="qty-btn" onclick="changeQty('item9', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>玉米热狗</h3>
+                    <p>香脆玉米热狗，外酥里嫩</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.5</div>
+                    <button class="qty-btn" onclick="changeQty('item10', -1)">-</button>
+                    <span class="qty-display" id="qty-item10">0</span>
+                    <button class="qty-btn" onclick="changeQty('item10', 1)">+</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 饮品类 -->
+        <div class="menu-section">
+            <div class="section-title">饮品类</div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>现磨豆浆</h3>
+                    <p>新鲜现磨豆浆，香浓可口</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.0</div>
+                    <button class="qty-btn" onclick="changeQty('item11', -1)">-</button>
+                    <span class="qty-display" id="qty-item11">0</span>
+                    <button class="qty-btn" onclick="changeQty('item11', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>红枣豆浆</h3>
+                    <p>红枣味豆浆，营养丰富</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.5</div>
+                    <button class="qty-btn" onclick="changeQty('item12', -1)">-</button>
+                    <span class="qty-display" id="qty-item12">0</span>
+                    <button class="qty-btn" onclick="changeQty('item12', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>黑米豆浆</h3>
+                    <p>黑米营养豆浆，健康美味</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥2.5</div>
+                    <button class="qty-btn" onclick="changeQty('item13', -1)">-</button>
+                    <span class="qty-display" id="qty-item13">0</span>
+                    <button class="qty-btn" onclick="changeQty('item13', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>奶茶</h3>
+                    <p>经典原味奶茶，香浓顺滑</p>
+                </div>
+                <div class="item-controls">
+                    <div class="item-price">¥3.0</div>
+                    <button class="qty-btn" onclick="changeQty('item14', -1)">-</button>
+                    <span class="qty-display" id="qty-item14">0</span>
+                    <button class="qty-btn" onclick="changeQty('item14', 1)">+</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-summary">
+            <h3>我的订单</h3>
+            <div id="order-items">
+                <p style="color:#8D6E63;text-align:center;padding:20px;">还未选择菜品</p>
+            </div>
+            <div class="total">
+                <span>总计：</span>
+                <span id="total-amount">¥0.00</span>
+            </div>
+        </div>
+        
+        <div class="payment-section">
+            <h3>支付方式</h3>
+            <div class="payment-options">
+                <div class="payment-option active" onclick="selectPayment('wechat')">
+                    <div>💰</div>
+                    <p>微信支付</p>
+                </div>
+                <div class="payment-option" onclick="selectPayment('alipay')">
+                    <div>💵</div>
+                    <p>支付宝</p>
+                </div>
+            </div>
+            
+            <div class="qr-code-section">
+                <p>请扫描下方二维码支付给<span style="color:#5D4037;font-weight:bold;">钗大人</span>：</p>
+                <div class="qr-code-placeholder" id="qr-code-placeholder" onclick="uploadQRCode()">
+                    <div style="font-size:40px;">📱</div>
+                    <span>点击上传收款码</span>
+                </div>
+                <input type="file" id="qr-code-upload" accept="image/*" style="display:none;" onchange="handleQRCodeUpload(event)">
+                <button class="upload-btn" onclick="uploadQRCode()">上传收款码</button>
+            </div>
+            
+            <div style="display:flex;gap:10px;margin-top:20px;">
+                <button style="flex:1;padding:12px;background:#4CAF50;color:white;border:none;border-radius:15px;" onclick="markAsPaid()">
+                    ✅ 我已支付
+                </button>
+                <button style="flex:1;padding:12px;background:#f0f0f0;border:none;border-radius:15px;" onclick="markAsUnpaid()">
+                    ⏳ 稍后支付
+                </button>
+            </div>
+        </div>
+        
+        <div id="status-message" class="status-message"></div>
+        
+        <button class="submit-btn" onclick="submitOrder()">📤 提交订单</button>
+        
+        <div class="footer">
+            <p>每日20:00截止预定 | 订单自动汇总给钗大人</p>
+            <p>水豚噜噜早餐屋 © 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // 菜单数据
+        const menu = {
+            'item1': { name: '鲜肉包', price: 2.0, category: '包子' },
+            'item2': { name: '梅干菜包', price: 2.0, category: '包子' },
+            'item3': { name: '笋干包', price: 1.5, category: '包子' },
+            'item4': { name: '香菇青菜包', price: 1.5, category: '包子' },
+            'item5': { name: '香辣酸菜包', price: 1.5, category: '包子' },
+            'item6': { name: '肉丁烧麦', price: 1.5, category: '点心' },
+            'item7': { name: '发糕', price: 3.0, category: '点心' },
+            'item8': { name: '大寿司', price: 3.0, category: '点心' },
+            'item9': { name: '小寿司', price: 2.0, category: '点心' },
+            'item10': { name: '玉米热狗', price: 2.5, category: '点心' },
+            'item11': { name: '现磨豆浆', price: 2.0, category: '饮品' },
+            'item12': { name: '红枣豆浆', price: 2.5, category: '饮品' },
+            'item13': { name: '黑米豆浆', price: 2.5, category: '饮品' },
+            'item14': { name: '奶茶', price: 3.0, category: '饮品' }
+        };
+        
+        let cart = {};
+        let selectedPayment = 'wechat';
+        let qrCodeImage = null;
+        let paymentStatus = 'unpaid';
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从本地存储加载用户名
+            const savedName = localStorage.getItem('breakfastUserName');
+            if (savedName) {
+                document.getElementById('userName').value = savedName;
+            }
+            
+            // 从本地存储加载购物车
+            const savedCart = localStorage.getItem('breakfastCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartDisplay();
+            }
+        });
+        
+        // 修改数量
+        function changeQty(itemId, change) {
+            if (!cart[itemId]) cart[itemId] = 0;
+            const newQty = cart[itemId] + change;
+            if (newQty >= 0) {
+                cart[itemId] = newQty;
+                document.getElementById(`qty-${itemId}`).textContent = newQty;
+                updateOrderSummary();
+                saveCartToLocal();
+            }
+        }
+        
+        // 更新订单摘要
+        function updateOrderSummary() {
+            const orderItemsElement = document.getElementById('order-items');
+            let total = 0;
+            let html = '';
+            
+            for (const itemId in cart) {
+                if (cart[itemId] > 0) {
+                    const item = menu[itemId];
+                    const itemTotal = item.price * cart[itemId];
+                    total += itemTotal;
+                    html += `
+                        <div class="summary-item">
+                            <span class="summary-item-name">${item.name} × ${cart[itemId]}</span>
+                            <span class="summary-item-price">¥${itemTotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+            }
+            
+            orderItemsElement.innerHTML = html || '<p style="color:#8D6E63;text-align:center;padding:20px;">还未选择菜品</p>';
+            document.getElementById('total-amount').textContent = `¥${total.toFixed(2)}`;
+        }
+        
+        // 选择支付方式
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.closest('.payment-option').classList.add('active');
+        }
+        
+        // 上传收款码
+        function uploadQRCode() {
+            document.getElementById('qr-code-upload').click();
+        }
+        
+        function handleQRCodeUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    qrCodeImage = e.target.result;
+                    const placeholder = document.getElementById('qr-code-placeholder');
+                    placeholder.innerHTML = `<img src="${qrCodeImage}" style="width:100%;height:100%;border-radius:13px;object-fit:cover;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // 标记为已支付
+        function markAsPaid() {
+            paymentStatus = 'paid';
+            showStatus('✅ 支付状态已标记为"已支付"', 'success');
+        }
+        
+        // 标记为未支付
+        function markAsUnpaid() {
+            paymentStatus = 'unpaid';
+            showStatus('⏳ 支付状态已标记为"待支付"', 'success');
+        }
+        
+        // 显示状态消息
+        function showStatus(message, type) {
+            const statusElement = document.getElementById('status-message');
+            statusElement.textContent = message;
+            statusElement.className = `status-message ${type}`;
+            statusElement.style.display = 'block';
+            
+            setTimeout(() => {
+                statusElement.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 提交订单
+        function submitOrder() {
+            const userName = document.getElementById('userName').value.trim();
+            if (!userName) {
+                showStatus('请输入您的姓名', 'error');
+                return;
+            }
+            
+            let hasItems = false;
+            for (const itemId in cart) {
+                if (cart[itemId] > 0) {
+                    hasItems = true;
+                    break;
+                }
+            }
+            
+            if (!hasItems) {
+                showStatus('请先选择菜品', 'error');
+                return;
+            }
+            
+            if (!qrCodeImage && paymentStatus === 'unpaid') {
+                showStatus('请上传收款码或标记为已支付', 'error');
+                return;
+            }
+            
+            // 保存用户名
+            localStorage.setItem('breakfastUserName', userName);
+            
+            // 生成订单数据
+            const orderData = {
+                id: Date.now() + Math.random().toString(36).substr(2, 9),
+                userName: userName,
+                userPhone: document.getElementById('userPhone').value.trim(),
+                items: [],
+                total: 0,
+                status: 'pending',
+                paymentStatus: paymentStatus,
+                paymentMethod: selectedPayment,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString('zh-CN')
+            };
+            
+            for (const itemId in cart) {
+                if (cart[itemId] > 0) {
+                    const item = menu[itemId];
+                    orderData.items.push({
+                        id: itemId,
+                        name: item.name,
+                        price: item.price,
+                        quantity: cart[itemId],
+                        subtotal: item.price * cart[itemId]
+                    });
+                    orderData.total += item.price * cart[itemId];
+                }
+            }
+            
+            // 保存订单到本地存储
+            saveOrderToLocal(orderData);
+            
+            // 显示成功消息
+            let orderText = `🥕 订单提交成功！\n\n姓名：${userName}\n订单号：${orderData.id}\n\n`;
+            orderData.items.forEach(item => {
+                orderText += `${item.name} × ${item.quantity} = ¥${item.subtotal.toFixed(2)}\n`;
+            });
+            orderText += `\n💰 总计：¥${orderData.total.toFixed(2)}`;
+            orderText += `\n💰 支付状态：${orderData.paymentStatus === 'paid' ? '✅ 已支付' : '⏳ 待支付'}`;
+            orderText += `\n\n📱 钗大人将收到您的订单`;
+            
+            alert(orderText);
+            
+            // 清空购物车
+            cart = {};
+            updateCartDisplay();
+            saveCartToLocal();
+            
+            // 重置数量显示
+            for (let i = 1; i <= 14; i++) {
+                const elem = document.getElementById(`qty-item${i}`);
+                if (elem) elem.textContent = '0';
+            }
+        }
+        
+        // 更新购物车显示
+        function updateCartDisplay() {
+            updateOrderSummary();
+        }
+        
+        // 保存购物车到本地存储
+        function saveCartToLocal() {
+            localStorage.setItem('breakfastCart', JSON.stringify(cart));
+        }
+        
+        // 保存订单到本地存储
+        function saveOrderToLocal(order) {
+            let orders = JSON.parse(localStorage.getItem('breakfastOrders') || '[]');
+            orders.push(order);
+            localStorage.setItem('breakfastOrders', JSON.stringify(orders));
+        }
+    </script>
+</body>
+</html>
